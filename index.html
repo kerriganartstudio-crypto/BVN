@@ -1,0 +1,498 @@
+[slides]
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BVN Veteran Lounge Sponsorship Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* 1. GLOBAL RESET & BASE STYLING */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #050b14; /* Deep tactical dark blue */
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            place-items: center;
+            padding: 40px 0;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #051622; /* Dark Navy Base */
+            color: #ffffff;
+            font-family: 'Urbanist', sans-serif;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(27, 160, 152, 0.2); /* Teal border */
+        }
+
+        /* ABSTRACT BACKGROUND DESIGN */
+        .slide-container::before {
+            content: "";
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(27, 160, 152, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .slide-container::after {
+            content: "";
+            position: absolute;
+            bottom: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(222, 184, 65, 0.05) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .slide-container > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3 {
+            font-family: 'Poppins', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        h1 { font-size: 64px; line-height: 1.1; color: #deb841; } /* Gold */
+        h2.slide-title { font-size: 36px; margin-bottom: 40px; border-left: 5px solid #1ba098; padding-left: 20px; color: #1ba098; } /* Teal */
+        h3 { font-size: 28px; color: #deb841; margin-bottom: 15px; }
+
+        p, li { font-size: 20px; line-height: 1.6; color: #ccd6f6; }
+        .subtitle { font-size: 24px; color: #1ba098; margin-top: 10px; font-weight: 600; }
+
+        /* LAYOUT HELPERS */
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        /* 2. SPECIFIC COMPONENTS */
+        
+        /* Image wrapper for rounded/professional look */
+        .image-wrapper {
+            width: 100%;
+            height: 450px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(222, 184, 65, 0.3);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Tiles */
+        .tiled-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .tile {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(27, 160, 152, 0.2);
+            padding: 30px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .tile .icon {
+            font-size: 40px;
+            color: #deb841;
+            margin-bottom: 20px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            text-align: left;
+            padding: 20px;
+            background: #1ba098;
+            color: #051622;
+            font-size: 22px;
+        }
+
+        td {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            font-size: 18px;
+        }
+
+        tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+
+        /* Chart */
+        .chart-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .bar-label { width: 300px; font-weight: 600; font-size: 18px; text-align: right; }
+        .bar-track { flex-grow: 1; height: 35px; background: rgba(255,255,255,0.1); border-radius: 17px; overflow: hidden; }
+        .bar-fill { height: 100%; background: linear-gradient(90deg, #1ba098, #deb841); display: flex; align-items: center; justify-content: flex-end; padding-right: 15px; font-weight: 700; color: #051622; }
+
+        /* Quote */
+        .quote-box {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .quote-box blockquote {
+            font-size: 42px;
+            font-style: italic;
+            color: #deb841;
+            position: relative;
+            padding: 40px;
+        }
+
+        .quote-box blockquote::before { content: '"'; font-size: 100px; position: absolute; left: -20px; top: 0; color: rgba(27, 160, 152, 0.2); }
+
+        /* Bleed Layout override */
+        .bleed-image-layout {
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            align-items: start;
+        }
+
+        .bleed-text-side {
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .bleed-image-side {
+            height: 720px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        /* Q&A specific */
+        .qa-layout { text-align: center; }
+        .qa-layout h1 { color: #1ba098; font-size: 80px; }
+        .contact-card { margin-top: 40px; background: rgba(222, 184, 65, 0.05); padding: 30px; border-radius: 20px; display: inline-block; }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container" id="slide1" style="background: linear-gradient(rgba(5, 22, 34, 0.85), rgba(5, 22, 34, 0.85)), url('http://googleusercontent.com/image_collection/image_retrieval/12703809399670817360'); background-size: cover; justify-content: center; align-items: center; text-align: center;">
+        <div class="title-layout">
+            <p style="text-transform: uppercase; letter-spacing: 4px; color: #1ba098; font-weight: 700; margin-bottom: 20px;">Sponsorship Proposal</p>
+            <h1>Veteran Lounge at <br><span>Keefy Cannafest</span></h1>
+            <p class="subtitle">A Place to Connect, Recharge, and Continue the Mission.</p>
+            <div style="margin-top: 50px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px;">
+                <p style="font-size: 18px;">Presented By: Balanced Veterans Network (BVN)</p>
+                <p style="font-size: 16px; color: #deb841;">Veteran-Led 501(c)(3) Nonprofit Organization</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <h2 class="slide-title">Balanced Veterans Network</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3>Empowering Through Community</h3>
+                    <p>BVN is dedicated to empowering veterans through community, wellness, education, advocacy, and support.</p>
+                    <ul style="list-style: none; margin-top: 20px;">
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-shield-halved" style="color: #1ba098; margin-right: 10px;"></i> <strong>Peer-to-Peer Network:</strong> Active ownership of life after service.</li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-leaf" style="color: #1ba098; margin-right: 10px;"></i> <strong>Operation 1620:</strong> Shifting the transition from survival to healing.</li>
+                        <li style="margin-bottom: 15px;"><i class="fa-solid fa-users-rays" style="color: #1ba098; margin-right: 10px;"></i> <strong>Evidence-Based:</strong> Focus on whole-person practices for balance.</li>
+                    </ul>
+                </div>
+                <div class="image-wrapper">
+                    <img src="http://googleusercontent.com/image_collection/image_retrieval/6839280785878334000" alt="Diverse veterans connecting">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide3" style="text-align: center; justify-content: center;">
+        <div style="width: 100%;">
+            <i class="fa-solid fa-person-military-pointing" style="font-size: 80px; color: #deb841; margin-bottom: 30px;"></i>
+            <h2 style="border: none; padding: 0; font-size: 60px; color: #ffffff;">The Veteran Lounge <br><span>Event Concept</span></h2>
+            <div style="width: 100px; height: 5px; background: #1ba098; margin: 30px auto;"></div>
+            <p style="font-size: 28px; max-width: 800px; margin: 0 auto;">A dedicated space within Keefy Cannafest for veterans to connect, recharge, and learn in a supportive environment.</p>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Why a Veteran Lounge?</h2>
+        <div class="content-area">
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px;">
+                <div class="tile" style="display: flex; gap: 20px; align-items: flex-start;">
+                    <i class="fa-solid fa-location-dot" style="font-size: 30px; color: #deb841;"></i>
+                    <div>
+                        <h3>Illinois Roots</h3>
+                        <p>Home to hundreds of thousands of veterans exploring alternative wellness options.</p>
+                    </div>
+                </div>
+                <div class="tile" style="display: flex; gap: 20px; align-items: flex-start;">
+                    <i class="fa-solid fa-hand-holding-medical" style="font-size: 30px; color: #deb841;"></i>
+                    <div>
+                        <h3>Wellness Access</h3>
+                        <p>Providing trusted educational resources and peer-to-peer networking.</p>
+                    </div>
+                </div>
+                <div class="tile" style="display: flex; gap: 20px; align-items: flex-start;">
+                    <i class="fa-solid fa-shield-heart" style="font-size: 30px; color: #deb841;"></i>
+                    <div>
+                        <h3>Service Recognition</h3>
+                        <p>Dedicated recognition of veteran service in a quiet, comfortable festival space.</p>
+                    </div>
+                </div>
+                <div class="tile" style="display: flex; gap: 20px; align-items: flex-start;">
+                    <i class="fa-solid fa-graduation-cap" style="font-size: 30px; color: #deb841;"></i>
+                    <div>
+                        <h3>The Mission</h3>
+                        <p>Continuing the mission through Operation 1620 education and stigma reduction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">Lounge Features</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-book-open-reader"></i></div>
+                    <h3>Resource Center</h3>
+                    <p>In-depth info on benefits, wellness programs, and community support systems.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-couch"></i></div>
+                    <h3>Wellness Zone</h3>
+                    <p>Comfortable seating and hydration to recharge during the festival energy.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-star"></i></div>
+                    <h3>Veteran Spotlight</h3>
+                    <p>Highlighting veteran-owned businesses and entrepreneurial organizations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container bleed-image-layout" id="slide6">
+        <div class="bleed-text-side">
+            <h2 class="slide-title" style="margin-left: 0;">Operation 1620</h2>
+            <h3>Evidence-Based Education</h3>
+            <p>The core of our advocacy focuses on cannabis as a tool for balance. We provide safe, peer-informed resources to help veterans explore alternative medicine.</p>
+            <p>Our goal is to reduce stigma and provide a bridge from traditional pharmaceuticals to plant-based wellness strategies through dedicated education stations.</p>
+            <div style="margin-top: 30px; padding: 20px; border: 1px dashed #deb841; border-radius: 8px;">
+                <p style="font-size: 16px; color: #deb841;"><i class="fa-solid fa-circle-info"></i> Part of the Keefy Cannafest "Seed to Session" mission.</p>
+            </div>
+        </div>
+        <div class="image-container">
+            <img class="bleed-image-side" src="http://googleusercontent.com/image_collection/image_retrieval/10389497659314373236" alt="Cannabis Education">
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Premium Sponsorship Levels</h2>
+        <div class="content-area">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benefit</th>
+                        <th>Title Sponsor ($5,000)</th>
+                        <th>Gold Sponsor ($2,500)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Naming Rights</td>
+                        <td>"Presented By" Rights</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>Signage</td>
+                        <td>Logo on ALL Lounge Signage</td>
+                        <td>Prominent Lounge Placement</td>
+                    </tr>
+                    <tr>
+                        <td>Media</td>
+                        <td>Press Releases & Speaking Spot</td>
+                        <td>Social Media Spotlight</td>
+                    </tr>
+                    <tr>
+                        <td>VIP Passes</td>
+                        <td>10 VIP Passes</td>
+                        <td>6 VIP Passes</td>
+                    </tr>
+                    <tr>
+                        <td>Activation</td>
+                        <td>Space INSIDE Lounge</td>
+                        <td>Table Adjacent to Lounge</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">Supporting Sponsorship Levels</h2>
+        <div class="content-area">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Benefit</th>
+                        <th>Silver Sponsor ($1,000)</th>
+                        <th>Bronze Sponsor ($500)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Signage</td>
+                        <td>Logo Displayed in Lounge</td>
+                        <td>Logo on Sponsor Board</td>
+                    </tr>
+                    <tr>
+                        <td>Distribution</td>
+                        <td>Resources to Attendees</td>
+                        <td>Contribute Promo Items</td>
+                    </tr>
+                    <tr>
+                        <td>Recognition</td>
+                        <td>Flyers & Social Media</td>
+                        <td>Social Media Mentions</td>
+                    </tr>
+                    <tr>
+                        <td>VIP Passes</td>
+                        <td>4 VIP Passes</td>
+                        <td>2 VIP Passes</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide9">
+        <h2 class="slide-title">Specialized Opportunities</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <i class="fa-solid fa-mug-hot" style="font-size: 30px; color: #1ba098;"></i>
+                    <h3>Hydration Sponsor</h3>
+                    <p style="font-size: 16px;"><strong>$750</strong> - Provide coffee and water for veterans throughout the event.</p>
+                </div>
+                <div class="tile">
+                    <i class="fa-solid fa-kit-medical" style="font-size: 30px; color: #1ba098;"></i>
+                    <h3>Welcome Kit</h3>
+                    <p style="font-size: 16px;"><strong>$750</strong> - Support branded bags and educational giveaways for attendees.</p>
+                </div>
+                <div class="tile">
+                    <i class="fa-solid fa-award" style="font-size: 30px; color: #1ba098;"></i>
+                    <h3>Appreciation</h3>
+                    <p style="font-size: 16px;"><strong>$1,500</strong> - Fund recognition activities and wellness resources.</p>
+                </div>
+            </div>
+            <div class="image-wrapper" style="height: 250px; margin-top: 30px;">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/12006809082532014579" alt="Festival Lounge Aesthetic">
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide10">
+        <h2 class="slide-title">Expected Impact & Goals</h2>
+        <div class="content-area">
+            <div class="chart-container">
+                <div class="bar-row">
+                    <div class="bar-label">Veteran Engagement</div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 95%;">200+ Veterans</div></div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-label">Educational Outreach</div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 85%;">1000+ Resources</div></div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-label">Support Connections</div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 75%;">50+ Organizations</div></div>
+                </div>
+                <div class="bar-row">
+                    <div class="bar-label">Community Awareness</div>
+                    <div class="bar-track"><div class="bar-fill" style="width: 90%;">High Impact</div></div>
+                </div>
+            </div>
+            <p style="margin-top: 40px; font-style: italic; text-align: center; color: #1ba098;">Strengthening community partnerships through direct veteran-focused initiatives.</p>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide11" style="justify-content: center;">
+        <div class="quote-box">
+            <blockquote>"We envision a world where veterans are not defined by what they endured, but by how they live."</blockquote>
+            <p style="font-size: 24px; color: #1ba098; font-weight: 700; margin-top: 20px;">— Balanced Veterans Network Vision</p>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide12">
+        <div class="content-area qa-layout">
+            <h1>Continue The Mission</h1>
+            <p class="subtitle">Join us as a partner for the Keefy Cannafest Veteran Lounge.</p>
+            <div class="contact-card">
+                <h3>Robert Sanchez</h3>
+                <p>Event Coordinator</p>
+                <p style="color: #1ba098; font-weight: 700; margin-top: 10px;">Connection • Purpose • Balance</p>
+                <div style="margin-top: 20px; display: flex; justify-content: center; gap: 30px;">
+                    <span><i class="fa-solid fa-envelope"></i> Contact rob@bvn.org</span>
+                    <span><i class="fa-solid fa-globe"></i> balancedveterans.org</span>
+                </div>
+            </div>
+            <p style="margin-top: 50px; font-size: 16px; opacity: 0.6;">Balanced Veterans Network is a 501(c)(3) Nonprofit Organization</p>
+        </div>
+    </div>
+
+</body>
+</html>
+
